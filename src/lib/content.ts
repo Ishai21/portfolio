@@ -15,6 +15,34 @@ export const profile = {
   tagline: "I build backend systems and distributed data pipelines — end to end, from schema to deploy.",
 };
 
+// Opening line — sets the tone before anything resume-shaped shows up.
+export const quote =
+  "I've always cared more about the systems nobody notices than the features everyone screenshots — the ones just quietly working at 3 a.m., doing exactly what they're supposed to.";
+
+// Rotating phrases in the hero headline.
+export const heroWords = [
+  "backend systems.",
+  "distributed data pipelines.",
+  "LLM-integrated services.",
+  "things that don't break at 3 a.m.",
+];
+
+// Short, human-voiced intro. `profile.summary` above still exists as the
+// "longer version" revealed on click, so nothing from the resume is lost.
+export const bioShort =
+  "I'm a backend-leaning engineer finishing a Master's at UIC — most of my time goes into distributed systems, and lately, wiring LLMs into places they didn't used to be. I like picking up a stack I've never touched and shipping with it anyway.";
+
+// EDIT ME: placeholder contact details for the "Let's Connect" section.
+// Swap these for your real phone number / preferred contact email / LinkedIn
+// handle before sharing this site widely — left as dummy values on purpose.
+export const contact = {
+  email: "hello@irfanshaik.dev",
+  phone: "+1 (312) 555-0134",
+  linkedinDisplay: "linkedin.com/in/your-handle",
+  availability:
+    "Open to full-time software engineering roles starting May 2027 — always happy to talk distributed systems, LLM tooling, or pickup basketball in the meantime.",
+};
+
 export type Experience = {
   org: string;
   org_detail?: string;

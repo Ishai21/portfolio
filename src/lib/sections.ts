@@ -9,4 +9,5 @@ export const NAV_SECTIONS: NavSection[] = [
   { id: "certifications", label: "Certifications" },
   { id: "github", label: "GitHub" },
   { id: "habits", label: "Habits" },
+  { id: "connect", label: "Connect" },
 ];

@@ -8,6 +8,7 @@ import { Education } from "@/components/sections/Education";
 import { Certifications } from "@/components/sections/Certifications";
 import { GithubActivity } from "@/components/sections/GithubActivity";
 import { Habits } from "@/components/sections/Habits";
+import { Connect } from "@/components/sections/Connect";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
         <Certifications />
         <GithubActivity />
         <Habits />
+        <Connect />
       </main>
       <Footer />
     </>
