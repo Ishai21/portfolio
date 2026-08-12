@@ -36,9 +36,8 @@ export const bioShort =
 // Swap these for your real phone number / preferred contact email / LinkedIn
 // handle before sharing this site widely — left as dummy values on purpose.
 export const contact = {
-  email: "hello@irfanshaik.dev",
-  phone: "+1 (312) 555-0134",
-  linkedinDisplay: "linkedin.com/in/your-handle",
+  email: "ishai21@uic.edu",
+  linkedinDisplay: "https://linkedin.com/in/-irfanshaik",
   availability:
     "Open to full-time software engineering roles starting May 2027 — always happy to talk distributed systems, LLM tooling, or pickup basketball in the meantime.",
 };
