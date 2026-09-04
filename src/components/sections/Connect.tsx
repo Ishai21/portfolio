@@ -10,11 +10,6 @@ const ICONS = {
       <path d="m4 6.5 8 6 8-6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   ),
-  phone: (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-      <path d="M6.5 3.5h3l1.5 4.5-2.3 1.7a11 11 0 0 0 5.6 5.6l1.7-2.3 4.5 1.5v3a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 5 5.1a1.5 1.5 0 0 1 1.5-1.6Z" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  ),
   linkedin: (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
       <rect x="3" y="3" width="18" height="18" rx="3" />
@@ -40,14 +35,11 @@ export function Connect() {
           />
         </Reveal>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-3">
           <Reveal delay={80}>
             <ContactCard icon={ICONS.mail} label="Email" value={contact.email} href={`mailto:${contact.email}`} />
           </Reveal>
           <Reveal delay={130}>
-            <ContactCard icon={ICONS.phone} label="Phone" value={contact.phone} copyValue={contact.phone} />
-          </Reveal>
-          <Reveal delay={180}>
             <ContactCard
               icon={ICONS.linkedin}
               label="LinkedIn"
@@ -55,7 +47,7 @@ export function Connect() {
               href={profile.linkedin}
             />
           </Reveal>
-          <Reveal delay={230}>
+          <Reveal delay={180}>
             <ContactCard icon={ICONS.github} label="GitHub" value={`@${profile.githubHandle}`} href={profile.github} />
           </Reveal>
         </div>

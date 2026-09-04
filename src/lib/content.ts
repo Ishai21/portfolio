@@ -19,12 +19,13 @@ export const profile = {
 export const quote =
   "I've always cared more about the systems nobody notices than the features everyone screenshots — the ones just quietly working at 3 a.m., doing exactly what they're supposed to.";
 
-// Rotating phrases in the hero headline.
-export const heroWords = [
-  "backend systems.",
-  "distributed data pipelines.",
-  "LLM-integrated services.",
-  "things that don't break at 3 a.m.",
+// Rotating roles in the hero headline — the different hats, not just the job title.
+export const heroRoles = [
+  "a Software Engineer.",
+  "an AI Engineer.",
+  "a Full-Stack Developer.",
+  "a Forward-Deployed Engineer.",
+  "a Basketball Captain.",
 ];
 
 // Short, human-voiced intro. `profile.summary` above still exists as the

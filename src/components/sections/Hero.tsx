@@ -1,4 +1,4 @@
-import { profile, quote, heroWords, bioShort } from "@/lib/content";
+import { profile, quote, heroRoles, bioShort } from "@/lib/content";
 import { Reveal } from "@/components/Reveal";
 import { RotatingWord } from "@/components/RotatingWord";
 import { ExpandableText } from "@/components/ExpandableText";
@@ -22,8 +22,8 @@ export function Hero() {
 
         <Reveal delay={130}>
           <h1 className="max-w-3xl font-serif text-[2.2rem] font-semibold leading-[1.15] tracking-tight text-ink sm:text-[3.1rem]">
-            Hi, I&apos;m {profile.name.split(" ")[0]} — I build{" "}
-            <RotatingWord words={heroWords} />
+            Hi, I&apos;m {profile.name.split(" ")[0]} — I&apos;m{" "}
+            <RotatingWord words={heroRoles} />
           </h1>
         </Reveal>
 
