@@ -22,7 +22,7 @@ export function Hero() {
 
         <Reveal delay={130}>
           <h1 className="max-w-3xl font-serif text-[2.2rem] font-semibold leading-[1.15] tracking-tight text-ink sm:text-[3.1rem]">
-            Hi, I&apos;m {profile.name.split(" ")[0]} — I&apos;m{" "}
+            Hi, I&apos;m {profile.name.split(" ")[0]} {" "}
             <RotatingWord words={heroRoles} />
           </h1>
         </Reveal>
