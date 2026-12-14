@@ -89,6 +89,7 @@ export type Internship = {
   start: string; // free text, e.g. "May 2023" or "45-day program"
   end?: string;
   bullets: string[];
+  certificate?: { src: string; width: number; height: number }; // image in /public
   isPlaceholder?: boolean; // renders muted/italic until real details are added
 };
 
@@ -101,18 +102,21 @@ export const internships: Internship[] = [
     start: "May 2023",
     end: "Jun 2023",
     bullets: ["Completed a 40-day Front End Developer internship program (20 May to 30 June 2023)."],
+    certificate: { src: "/images/certificates/frontend-investegrow.jpg", width: 1400, height: 1017 },
   },
   {
     org: "Oasis Infobyte",
     role: "Web Development & Designing Intern",
     start: "Completed Feb 2023",
     bullets: ["Completed a 1-month internship in Web Development and Designing."],
+    certificate: { src: "/images/certificates/webdev-oasis-infobyte.jpg", width: 1400, height: 1017 },
   },
   {
     org: "AbhiTrainings",
     role: "AWS & DevOps Intern",
     start: "45-day program",
     bullets: ["Completed a 45-day AWS & DevOps internship, mentored by Abhilash Sandupatla."],
+    certificate: { src: "/images/certificates/aws-devops-abhitrainings.jpg", width: 1400, height: 1017 },
   },
   // EDIT ME: couldn't pull LinkedIn details automatically (the profile blocks
   // automated fetches). Replace role/dates/bullets with the real IIIT Hyderabad

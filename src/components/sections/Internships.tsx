@@ -1,6 +1,7 @@
 import { internships } from "@/lib/content";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/Reveal";
+import { CertificateViewer } from "@/components/CertificateViewer";
 
 export function Internships() {
   return (
@@ -13,7 +14,7 @@ export function Internships() {
         <div className="grid gap-5 sm:grid-cols-2">
           {internships.map((intern, i) => (
             <Reveal key={intern.org} delay={i * 100} className="h-full">
-              <div className="h-full rounded-xl border border-line bg-card p-6">
+              <div className="flex h-full flex-col rounded-xl border border-line bg-card p-6">
                 <div className="mb-2 flex items-baseline justify-between gap-3">
                   <h3 className="font-serif text-lg font-semibold text-ink">
                     {intern.role}
@@ -46,6 +47,17 @@ export function Internships() {
                     </li>
                   ))}
                 </ul>
+                {intern.certificate && (
+                  <div className="mt-auto pt-4">
+                    <CertificateViewer
+                      src={intern.certificate.src}
+                      width={intern.certificate.width}
+                      height={intern.certificate.height}
+                      title={intern.org}
+                      subtitle={intern.role}
+                    />
+                  </div>
+                )}
               </div>
             </Reveal>
           ))}
