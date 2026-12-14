@@ -82,27 +82,46 @@ export const experience: Experience[] = [
   },
 ];
 
-export type InternshipPlaceholder = {
+export type Internship = {
   org: string;
   role: string;
-  location: string;
-  start: string;
-  end: string;
+  location?: string;
+  start: string; // free text, e.g. "May 2023" or "45-day program"
+  end?: string;
   bullets: string[];
-  isPlaceholder: true;
+  isPlaceholder?: boolean; // renders muted/italic until real details are added
 };
 
-// EDIT ME: couldn't pull LinkedIn internship details automatically (the profile
-// blocks automated fetches). Replace role/dates/bullets below with the real
-// IIIT Hyderabad internship details — the copy here is deliberately written to
-// look presentable on the live site until you do.
-export const internships: InternshipPlaceholder[] = [
+// Newest first. Details come from the internship certificates (org, role, length,
+// dates) and nothing more -- add what you actually built to each `bullets` list.
+export const internships: Internship[] = [
+  {
+    org: "Investegrow Pvt Ltd",
+    role: "Front End Developer Intern",
+    start: "May 2023",
+    end: "Jun 2023",
+    bullets: ["Completed a 40-day Front End Developer internship program (20 May to 30 June 2023)."],
+  },
+  {
+    org: "Oasis Infobyte",
+    role: "Web Development & Designing Intern",
+    start: "Completed Feb 2023",
+    bullets: ["Completed a 1-month internship in Web Development and Designing."],
+  },
+  {
+    org: "AbhiTrainings",
+    role: "AWS & DevOps Intern",
+    start: "45-day program",
+    bullets: ["Completed a 45-day AWS & DevOps internship, mentored by Abhilash Sandupatla."],
+  },
+  // EDIT ME: couldn't pull LinkedIn details automatically (the profile blocks
+  // automated fetches). Replace role/dates/bullets with the real IIIT Hyderabad
+  // internship details, then delete `isPlaceholder`.
   {
     org: "IIIT Hyderabad",
     role: "Research Intern",
     location: "Hyderabad, Telangana",
     start: "Undergrad",
-    end: "",
     bullets: ["Full write-up in progress — reach out for details in the meantime."],
     isPlaceholder: true,
   },
