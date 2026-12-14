@@ -4,7 +4,7 @@ import { Reveal } from "@/components/Reveal";
 
 export function Education() {
   return (
-    <section id="education" className="scroll-mt-20 border-b border-line-soft">
+    <section id="education" className="scroll-mt-20 border-b border-line-soft bg-paper-alt">
       <div className="mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-24">
         <Reveal>
           <SectionHeading eyebrow="Academics" title="Education" />

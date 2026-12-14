@@ -20,10 +20,10 @@ export default function Home() {
         <Experience />
         <Internships />
         <Projects />
+        <Blog />
         <Education />
         <Certifications />
         <GithubActivity />
-        <Blog />
         <Habits />
         <Connect />
       </main>

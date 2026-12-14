@@ -112,14 +112,14 @@ export type Project = {
   slug: string;
   name: string;
   period: string;
-  description: string;
+  summary: string; // one line, shown on the card
+  description: string; // longer, shown in the detail view
   bullets: string[];
   stack: string[];
   githubRepo?: string; // maps to a repo name on github.com/Ishai21
   repoUrl?: string; // full URL, for repos outside the Ishai21 account (overrides githubRepo)
   demoUrl?: string;
-  metrics?: { value: string; label: string }[];
-  wide?: boolean; // render as a full-width card
+  metrics?: { value: string; label: string }[]; // detail view only, never on the card
   featured: boolean;
 };
 
@@ -128,6 +128,8 @@ export const projects: Project[] = [
     slug: "pathology-vector-db-rag",
     name: "Pathology Image Vector DB + RAG",
     period: "Fall 2026",
+    summary:
+      "A local vector database and RAG system that describes unseen pathology images from similar, already-described ones.",
     description:
       "A fully local vector database and RAG system that tests whether similarity search over existing image descriptions can produce a useful description of an unseen pathology image. Built solo for CS 594 (Vector Databases) at UIC.",
     bullets: [
@@ -144,13 +146,14 @@ export const projects: Project[] = [
       { value: "0.733", label: "yes/no accuracy (control: 0.342)" },
       { value: "24.8×", label: "faster HNSW search, recall@10 = 1.0" },
     ],
-    wide: true,
     featured: true,
   },
   {
     slug: "research-knowledge-graph",
     name: "Research Knowledge Graph",
     period: "Aug – Dec 2025",
+    summary:
+      "Turns unstructured research papers into a queryable Neo4j knowledge graph, fed by a distributed ingestion pipeline.",
     description:
       "A GraphRAG system that transforms unstructured research papers into a queryable Neo4j semantic graph, with a distributed ingestion pipeline built for scale.",
     bullets: [
@@ -165,6 +168,8 @@ export const projects: Project[] = [
     slug: "expense-ease",
     name: "ExpenseEase",
     period: "Mar – Jun 2026",
+    summary:
+      "An event-driven expense tracker with an LLM that turns raw bank SMS messages into structured transactions.",
     description:
       "A distributed expense-tracking platform with event-driven microservices and an LLM that turns raw bank SMS into structured transactions in real time.",
     bullets: [

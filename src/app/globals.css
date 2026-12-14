@@ -134,3 +134,17 @@ body {
 .word-rotate {
   animation: word-in 0.45s ease;
 }
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.project-dialog[open] {
+  animation: dialog-in 0.22s ease-out;
+}

@@ -5,10 +5,10 @@ export const NAV_SECTIONS: NavSection[] = [
   { id: "experience", label: "Experience" },
   { id: "internships", label: "Internships" },
   { id: "projects", label: "Projects" },
+  { id: "blog", label: "Blog" },
   { id: "education", label: "Education" },
   { id: "certifications", label: "Certifications" },
   { id: "github", label: "GitHub" },
-  { id: "blog", label: "Blog" },
   { id: "habits", label: "Habits" },
   { id: "connect", label: "Connect" },
 ];
