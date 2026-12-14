@@ -116,10 +116,37 @@ export type Project = {
   bullets: string[];
   stack: string[];
   githubRepo?: string; // maps to a repo name on github.com/Ishai21
+  repoUrl?: string; // full URL, for repos outside the Ishai21 account (overrides githubRepo)
+  demoUrl?: string;
+  metrics?: { value: string; label: string }[];
+  wide?: boolean; // render as a full-width card
   featured: boolean;
 };
 
 export const projects: Project[] = [
+  {
+    slug: "pathology-vector-db-rag",
+    name: "Pathology Image Vector DB + RAG",
+    period: "Fall 2026",
+    description:
+      "A fully local vector database and RAG system that tests whether similarity search over existing image descriptions can produce a useful description of an unseen pathology image. Built solo for CS 594 (Vector Databases) at UIC.",
+    bullets: [
+      "Built a Postgres + pgvector store over 4,288 PathVQA images, embedded with PLIP (a pathology-tuned CLIP), composing HNSW approximate search with SQL leakage filters in a single query. Generation runs on a local Llama 3.2 3B via Ollama, with no external API calls.",
+      "Evaluated against an explicit no-retrieval control on held-out test images: open-ended exact match rose from 0.014 to 0.233 and yes/no accuracy from 0.342 to 0.733. Separated the effect of the model answering instead of hedging from the effect of answering correctly, rather than reporting only the headline number.",
+      "Showed PLIP beats a same-architecture CLIP baseline at every k (+4.8 to +6.6 points), and that image-only queries outperform fused image + question queries. HNSW cut server-side search time 24.8x with recall@10 of 1.0, though end-to-end latency was unchanged because driver overhead dominated.",
+      "Detected and excluded 9 cross-split duplicate images (SHA-256 plus perceptual hashing) that would have inflated every metric, and documented the system's limitations in the repo.",
+    ],
+    stack: ["Python", "PostgreSQL", "pgvector", "HNSW", "PLIP", "CLIP", "Ollama", "Llama 3.2", "Streamlit"],
+    repoUrl: "https://github.com/UIC-CS594-Fall2026/Pathology_RAG_System",
+    demoUrl: "https://youtu.be/xqYdd4WsdDE",
+    metrics: [
+      { value: "16×", label: "open-ended exact match vs. no-retrieval control" },
+      { value: "0.733", label: "yes/no accuracy (control: 0.342)" },
+      { value: "24.8×", label: "faster HNSW search, recall@10 = 1.0" },
+    ],
+    wide: true,
+    featured: true,
+  },
   {
     slug: "research-knowledge-graph",
     name: "Research Knowledge Graph",
@@ -148,6 +175,27 @@ export const projects: Project[] = [
     stack: ["Spring Boot", "Kafka", "Kong Gateway", "React Native", "Docker", "MySQL", "GROQ AI API"],
     githubRepo: "ExpenseTrackerApp",
     featured: true,
+  },
+];
+
+export const blogHome = "https://irfanshaik977311.substack.com";
+
+export type BlogPost = {
+  title: string;
+  url: string;
+  platform: string;
+  date?: string; // optional, e.g. "Dec 2026"
+  summary?: string; // optional one-liner shown under the title
+};
+
+// EDIT ME: newest first. The title below was inferred from the post's URL slug
+// ("the-app-said-25-minutes-my-food-took"), so paste in the exact published title,
+// plus a date and a one-line summary if you want them shown on the card.
+export const blogPosts: BlogPost[] = [
+  {
+    title: "The app said 25 minutes. My food took…",
+    url: "https://irfanshaik977311.substack.com/p/the-app-said-25-minutes-my-food-took",
+    platform: "Substack",
   },
 ];
 

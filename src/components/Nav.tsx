@@ -58,18 +58,18 @@ export function Nav() {
         <a
           href="#about"
           onClick={() => handleNavClick("about")}
-          className="font-serif text-[1.05rem] font-semibold tracking-tight text-ink"
+          className="whitespace-nowrap font-serif text-[1.05rem] font-semibold tracking-tight text-ink"
         >
           Irfan Shaik
         </a>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-1 lg:flex">
           {NAV_SECTIONS.map((section) => (
             <a
               key={section.id}
               href={`#${section.id}`}
               onClick={() => handleNavClick(section.id)}
-              className={`relative rounded-full px-3 py-1.5 font-mono text-[0.72rem] uppercase tracking-wide transition-colors ${
+              className={`relative rounded-full px-2 py-1.5 font-mono text-[0.72rem] uppercase tracking-wide transition-colors ${
                 active === section.id
                   ? "text-accent"
                   : "text-ink-faint hover:text-ink"
@@ -77,7 +77,7 @@ export function Nav() {
             >
               {section.label}
               {active === section.id && (
-                <span className="absolute inset-x-3 -bottom-[1px] h-[1.5px] bg-accent" />
+                <span className="absolute inset-x-2 -bottom-[1px] h-[1.5px] bg-accent" />
               )}
             </a>
           ))}
@@ -97,7 +97,7 @@ export function Nav() {
           </a>
           <ThemeToggle />
           <button
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-ink-soft md:hidden"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-ink-soft lg:hidden"
             aria-label="Toggle menu"
             onClick={() => setMenuOpen((v) => !v)}
           >
@@ -113,7 +113,7 @@ export function Nav() {
       </div>
 
       {menuOpen && (
-        <nav className="border-t border-line bg-paper px-5 py-3 md:hidden">
+        <nav className="border-t border-line bg-paper px-5 py-3 lg:hidden">
           <div className="flex flex-col gap-0.5">
             {NAV_SECTIONS.map((section) => (
               <a
